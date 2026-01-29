@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="../src/styles/home.css">
+    <link rel="stylesheet" href="../src/styles/style.css">
+    <link rel="stylesheet" href="../src/styles/buttons.css">
+    <link rel="stylesheet" href="../src/styles/header.css">
+    <link rel="stylesheet" href="../src/styles/quem-somos.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   
+   <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js" integrity="sha512-v2CJ7UaYy4JwqLDIrZUI/4hqeoQieOmAZNXBeQyjo21dadnwR+8ZaIJVT8EE2iyI61OV8e6M8PP2/4hpQINQ/g==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <title>Quem Somos - Helpper</title>
+</head>
+<body>
+    <header>
+        <nav id="navbar">
+            <a href="../index.html">
+                <img src="../src/images/hellper logo.png" alt="Helpper Logo" id="nav_logo">
+            </a>
+            <ul id="nav_list">
+                <li class="nav_item">
+                    <a href="../index.html">Inicio</a>
+                </li>
+                 <li class="nav_item">
+                    <a href="como-funciona.html">Como funciona</a>
+                </li>
+                 <li class="nav_item active">
+                    <a href="quem-somos.html">Quem somos</a>
+                </li>
+                 <li class="nav_item">
+                    <a href="lobby.html">Lobby</a>
+                </li>
+            </ul>
+            <div class="auth-buttons">
+                <button class="btn-login" onclick="window.location.href='login.html'">
+                    Entrar
+                </button>
+                <button class="btn-cadastro" onclick="window.location.href='cadastro.html'">
+                    Cadastrar-se
+                </button>
+            </div>
+            <button id="mobile_barras">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </nav>
+        <div id="mobile_menu">
+            <ul id="mobile_nav_list">
+                    <li class="nav_item">
+                        <a href="../index.html">Inicio</a>
+                    </li>
+                    <li class="nav_item">
+                        <a href="como-funciona.html">Como funciona</a>
+                    </li>
+                    <li class="nav_item">
+                        <a href="quem-somos.html">Quem somos</a>
+                    </li>
+                    <li class="nav_item">
+                        <a href="lobby.html">Lobby</a>
+                    </li>
+            </ul>
+            <div class="auth-buttons">
+                <button class="btn-login" onclick="window.location.href='login.html'">
+                    Entrar
+                </button>
+                <button class="btn-cadastro" onclick="window.location.href='cadastro.html'">
+                    Cadastrar-se
+                </button>
+            </div>
+                         
+        </div>
+    </header>
+    
+    <main id="quem-somos-page">
+        <!-- Hero Section -->
+        <section class="hero-section">
+            <div class="hero-content">
+                <h1 class="hero-title">Quem Somos</h1>
+                <p class="hero-subtitle">Conectando pessoas a serviços de qualidade</p>
+            </div>
+        </section>
+
+        <!-- Nossa História -->
+        <section class="about-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Nossa História</h2>
+                    <div class="divider"></div>
+                </div>
+                <div class="about-content">
+                    <p>
+                        O <strong>Helpper</strong> nasceu da necessidade de facilitar a conexão entre pessoas que precisam de serviços e profissionais qualificados. 
+                        Percebemos que muitas vezes é difícil encontrar um profissional confiável e, ao mesmo tempo, profissionais talentosos têm dificuldade 
+                        em divulgar seus serviços.
+                    </p>
+                    <p>
+                        Nossa plataforma foi criada para resolver esse problema, oferecendo um ambiente seguro, prático e eficiente onde clientes e profissionais 
+                        podem se conectar de forma rápida e transparente.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Missão, Visão e Valores -->
+        <section class="mvv-section">
+            <div class="container">
+                <div class="mvv-grid">
+                    <!-- Missão -->
+                    <div class="mvv-card">
+                        <div class="mvv-icon">
+                            <i class="fa-solid fa-bullseye"></i>
+                        </div>
+                        <h3>Nossa Missão</h3>
+                        <p>
+                            Facilitar a conexão entre clientes e profissionais qualificados, promovendo transparência, 
+                            confiança e qualidade em cada serviço prestado.
+                        </p>
+                    </div>
+
+                    <!-- Visão -->
+                    <div class="mvv-card">
+                        <div class="mvv-icon">
+                            <i class="fa-solid fa-eye"></i>
+                        </div>
+                        <h3>Nossa Visão</h3>
+                        <p>
+                            Ser a plataforma líder em conexão de serviços no Brasil, reconhecida pela excelência, 
+                            inovação e compromisso com a satisfação de clientes e profissionais.
+                        </p>
+                    </div>
+
+                    <!-- Valores -->
+                    <div class="mvv-card">
+                        <div class="mvv-icon">
+                            <i class="fa-solid fa-heart"></i>
+                        </div>
+                        <h3>Nossos Valores</h3>
+                        <p>
+                            Transparência, confiança, qualidade, inovação e compromisso com a satisfação de todos 
+                            que utilizam nossa plataforma.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Diferenciais -->
+        <section class="features-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Nossos Diferenciais</h2>
+                    <div class="divider"></div>
+                </div>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fa-solid fa-shield-halved"></i>
+                        </div>
+                        <h4>Segurança</h4>
+                        <p>Profissionais verificados e avaliados pela comunidade</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fa-solid fa-bolt"></i>
+                        </div>
+                        <h4>Rapidez</h4>
+                        <p>Encontre profissionais disponíveis em poucos cliques</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                        <h4>Qualidade</h4>
+                        <p>Sistema de avaliações garante serviços de excelência</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fa-solid fa-handshake"></i>
+                        </div>
+                        <h4>Confiança</h4>
+                        <p>Plataforma transparente com histórico completo</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fa-solid fa-mobile-screen-button"></i>
+                        </div>
+                        <h4>Praticidade</h4>
+                        <p>Interface intuitiva e fácil de usar</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fa-solid fa-headset"></i>
+                        </div>
+                        <h4>Suporte</h4>
+                        <p>Equipe dedicada para ajudar você sempre que precisar</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Estatísticas -->
+        <section class="stats-section">
+            <div class="container">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-number">10.000+</div>
+                        <div class="stat-label">Profissionais Cadastrados</div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-number">50.000+</div>
+                        <div class="stat-label">Serviços Realizados</div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-number">4.8</div>
+                        <div class="stat-label">Avaliação Média</div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-number">100+</div>
+                        <div class="stat-label">Cidades Atendidas</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Call to Action -->
+        <section class="cta-section">
+            <div class="container">
+                <div class="cta-content">
+                    <h2>Faça Parte da Nossa Comunidade</h2>
+                    <p>Junte-se a milhares de pessoas que já confiam no Helpper</p>
+                    <div class="cta-buttons">
+                        <button class="btn-primary" onclick="window.location.href='cadastro.html'">
+                            Cadastre-se Agora
+                        </button>
+                        <button class="btn-secondary" onclick="window.location.href='lobby.html'">
+                            Encontrar Profissionais
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Helpper  |  Todos direitos reservados, conectando pessoas a serviços de qualidade.</p>
+    </footer>
+    
+    <script src="../src/script.js"></script>
+</body>
+</html>

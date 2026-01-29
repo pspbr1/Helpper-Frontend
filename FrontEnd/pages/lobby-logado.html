@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="../src/styles/home.css">
+    <link rel="stylesheet" href="../src/styles/style.css">
+    <link rel="stylesheet" href="../src/styles/buttons.css">
+    <link rel="stylesheet" href="../src/styles/header.css">
+    <link rel="stylesheet" href="../src/styles/lobby.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   
+   <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js" integrity="sha512-v2CJ7UaYy4JwqLDIrZUI/4hqeoQieOmAZNXBeQyjo21dadnwR+8ZaIJVT8EE2iyI61OV8e6M8PP2/4hpQINQ/g==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <title>Lobby - Helpper</title>
+</head>
+<body>
+    <header>
+        <nav id="navbar">
+            <div class="logo-container">
+                <a href="../index.html">
+                    <img src="../src/images/hellper logo.png" alt="Helpper Logo" id="nav_logo">
+                </a>
+                <button class="map-icon-btn" id="header-map-icon">
+                    <i class="fa-solid fa-location-dot"></i>
+                </button>
+            </div>
+            <ul id="nav_list">
+                <li class="nav_item">
+                    <a href="../index.html">Inicio</a>
+                </li>
+                 <li class="nav_item">
+                    <a href="como-funciona.html">Como funciona</a>
+                </li>
+                 <li class="nav_item">
+                    <a href="quem-somos.html">Quem somos</a>
+                </li>
+                 <li class="nav_item active">
+                    <a href="lobby-logado.html">Lobby</a>
+                </li>
+            </ul>
+            <div class="profile-menu">
+                <button class="profile-btn" id="profile-menu-btn">
+                    <div class="profile-icon" data-profile-avatar>
+                        <i class="fa-solid fa-user"></i>
+                    </div>
+                    <span>Meu perfil</span>
+                    <i class="fa-solid fa-chevron-down"></i>
+                </button>
+                <div class="profile-dropdown" id="profile-dropdown" data-profile-dropdown>
+                    <a href="perfil.html#editar" class="dropdown-item" data-action="edit-profile">
+                        Alterar perfil
+                    </a>
+                    <a href="lobby-logado.html" class="dropdown-item" data-role="prestador">
+                        Anunciar serviços
+                    </a>
+                    <a href="lobby-logado.html" class="dropdown-item" data-role="contratante">
+                        Procurar serviços
+                    </a>
+                    <a href="#" class="dropdown-item exit" data-action="logout">
+                        <i class="fa-solid fa-right-from-bracket"></i>
+                        Sair
+                    </a>
+                </div>
+            </div>
+            <button id="mobile_barras">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </nav>
+        <div id="mobile_menu">
+            <ul id="mobile_nav_list">
+                    <li class="nav_item">
+                        <a href="../index.html">Inicio</a>
+                    </li>
+                    <li class="nav_item">
+                        <a href="como-funciona.html">Como funciona</a>
+                    </li>
+                    <li class="nav_item">
+                        <a href="quem-somos.html">Quem somos</a>
+                    </li>
+                    <li class="nav_item">
+                        <a href="lobby-logado.html">Lobby</a>
+                    </li>
+            </ul>
+            <div class="profile-menu">
+                <button class="profile-btn" id="profile-menu-btn-mobile">
+                    <div class="profile-icon" data-profile-avatar>
+                        <i class="fa-solid fa-user"></i>
+                    </div>
+                    <span>Meu perfil</span>
+                    <i class="fa-solid fa-chevron-down"></i>
+                </button>
+                <div class="profile-dropdown" id="profile-dropdown-mobile" data-profile-dropdown>
+                    <a href="perfil.html#editar" class="dropdown-item" data-action="edit-profile">
+                        Alterar perfil
+                    </a>
+                    <a href="lobby-logado.html" class="dropdown-item" data-role="prestador">
+                        Anunciar serviços
+                    </a>
+                    <a href="lobby-logado.html" class="dropdown-item" data-role="contratante">
+                        Procurar serviços
+                    </a>
+                    <a href="#" class="dropdown-item exit" data-action="logout">
+                        <i class="fa-solid fa-right-from-bracket"></i>
+                        Sair
+                    </a>
+                </div>
+            </div>
+                         
+        </div>
+    </header>
+    
+    <main id="content">
+        <section id="lobby">
+            <!-- Service Selection Banner -->
+            <div id="service-banner">
+                <h1>Qual serviço você precisa?</h1>
+                <div id="service-icons">
+                    <div class="service-icon-card">
+                        <div class="service-icon-wrapper">
+                            <img src="../src/images/pedreiro.png" alt="Pedreiro">
+                        </div>
+                        <span>Pedreiro</span>
+                    </div>
+                    <div class="service-icon-card">
+                        <div class="service-icon-wrapper">
+                            <img src="../src/images/Eletricista.png" alt="Eletricista">
+                        </div>
+                        <span>Eletricista</span>
+                    </div>
+                    <div class="service-icon-card">
+                        <div class="service-icon-wrapper">
+                            <img src="../src/images/Pintor.png" alt="Pintor">
+                        </div>
+                        <span>Pintor</span>
+                    </div>
+                    <div class="service-icon-card">
+                        <div class="service-icon-wrapper">
+                            <img src="../src/images/empregada.png" alt="Faxineira">
+                        </div>
+                        <span>Faxineira</span>
+                    </div>
+                    <div class="service-icon-card">
+                        <div class="service-icon-wrapper">
+                            <i class="fa-solid fa-ellipsis" style="font-size: 2rem; color: #0033cc;"></i>
+                        </div>
+                        <span>Outros</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Professionals Section -->
+            <div id="professionals-section">
+                <div id="section-header">
+                    <h2>Profissionais disponíveis na sua região</h2>
+                </div>
+
+                <div id="professionals-grid">
+                    <!-- Professional Card 1 -->
+                    <div class="professional-card">
+                        <div class="profile-header">
+                            <div class="profile-photo">
+                                <img src="../src/images/modelo foto perfil.png" alt="Pedro Henrique">
+                            </div>
+                            <div class="profile-info">
+                                <h3>Pedro Henrique</h3>
+                                <p class="profession">Pedreiro</p>
+                            </div>
+                        </div>
+                        <div class="rating">
+                            <div class="stars">
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star-half-stroke"></i>
+                            </div>
+                            <span class="rating-count">4.9 (127)</span>
+                        </div>
+                        <div class="card-detail">
+                            <img src="../src/images/maps.png" alt="Localização">
+                            <span>Várzea da Palma - MG</span>
+                        </div>
+                        <div class="card-detail">
+                            <img src="../src/images/relogio.png" alt="Disponibilidade">
+                            <span>Disponibilidade: Imediata</span>
+                        </div>
+                        <div class="verified">
+                            <img src="../src/images/verificado.png" alt="Verificado">
+                            <span>Verificado pelo Helpper</span>
+                        </div>
+                        <button class="hire-button">Contratar Serviço</button>
+                    </div>
+
+                    <!-- Professional Card 2 -->
+                    <div class="professional-card">
+                        <div class="profile-header">
+                            <div class="profile-photo">
+                                <img src="../src/images/modelo foto perfil.png" alt="João Paulo">
+                            </div>
+                            <div class="profile-info">
+                                <h3>João Paulo</h3>
+                                <p class="profession">Pedreiro</p>
+                            </div>
+                        </div>
+                        <div class="rating">
+                            <div class="stars">
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star-half-stroke"></i>
+                            </div>
+                            <span class="rating-count">4.8 (127)</span>
+                        </div>
+                        <div class="card-detail">
+                            <img src="../src/images/maps.png" alt="Localização">
+                            <span>Várzea da Palma - MG</span>
+                        </div>
+                        <div class="card-detail">
+                            <img src="../src/images/relogio.png" alt="Disponibilidade">
+                            <span>Disponibilidade: Imediata</span>
+                        </div>
+                        <div class="verified">
+                            <img src="../src/images/verificado.png" alt="Verificado">
+                            <span>Verificado pelo Helpper</span>
+                        </div>
+                        <button class="hire-button">Contratar Serviço</button>
+                    </div>
+
+                    <!-- Professional Card 3 -->
+                    <div class="professional-card">
+                        <div class="profile-header">
+                            <div class="profile-photo">
+                                <img src="../src/images/modelo foto perfil.png" alt="José Batista">
+                            </div>
+                            <div class="profile-info">
+                                <h3>José Batista</h3>
+                                <p class="profession">Pedreiro</p>
+                            </div>
+                        </div>
+                        <div class="rating">
+                            <div class="stars">
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star-half-stroke"></i>
+                            </div>
+                            <span class="rating-count">4.8 (127)</span>
+                        </div>
+                        <div class="card-detail">
+                            <img src="../src/images/maps.png" alt="Localização">
+                            <span>Várzea da Palma - MG</span>
+                        </div>
+                        <div class="card-detail">
+                            <img src="../src/images/relogio.png" alt="Disponibilidade">
+                            <span>Disponibilidade: Imediata</span>
+                        </div>
+                        <div class="verified">
+                            <img src="../src/images/verificado.png" alt="Verificado">
+                            <span>Verificado pelo Helpper</span>
+                        </div>
+                        <button class="hire-button">Contratar Serviço</button>
+                    </div>
+
+                    <!-- Professional Card 4 -->
+                    <div class="professional-card">
+                        <div class="profile-header">
+                            <div class="profile-photo">
+                                <img src="../src/images/modelo foto perfil.png" alt="Guest">
+                            </div>
+                            <div class="profile-info">
+                                <h3>Guest</h3>
+                                <p class="profession">Pedreiro</p>
+                            </div>
+                        </div>
+                        <div class="rating">
+                            <div class="stars">
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star-half-stroke"></i>
+                            </div>
+                            <span class="rating-count">4.9 (127)</span>
+                        </div>
+                        <div class="card-detail">
+                            <img src="../src/images/maps.png" alt="Localização">
+                            <span>Várzea da Palma - MG</span>
+                        </div>
+                        <div class="card-detail">
+                            <img src="../src/images/relogio.png" alt="Disponibilidade">
+                            <span>Disponibilidade: Imediata</span>
+                        </div>
+                        <div class="verified">
+                            <img src="../src/images/verificado.png" alt="Verificado">
+                            <span>Verificado pelo Helpper</span>
+                        </div>
+                        <button class="hire-button">Contratar Serviço</button>
+                    </div>
+
+                    <!-- Professional Card 5 -->
+                    <div class="professional-card">
+                        <div class="profile-header">
+                            <div class="profile-photo">
+                                <img src="../src/images/modelo foto perfil.png" alt="Leonardo Massa">
+                            </div>
+                            <div class="profile-info">
+                                <h3>Leonardo Massa</h3>
+                                <p class="profession">Pedreiro</p>
+                            </div>
+                        </div>
+                        <div class="rating">
+                            <div class="stars">
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star-half-stroke"></i>
+                            </div>
+                            <span class="rating-count">4.9 (127)</span>
+                        </div>
+                        <div class="card-detail">
+                            <img src="../src/images/maps.png" alt="Localização">
+                            <span>Várzea da Palma - MG</span>
+                        </div>
+                        <div class="card-detail">
+                            <img src="../src/images/relogio.png" alt="Disponibilidade">
+                            <span>Disponibilidade: Imediata</span>
+                        </div>
+                        <div class="verified">
+                            <img src="../src/images/verificado.png" alt="Verificado">
+                            <span>Verificado pelo Helpper</span>
+                        </div>
+                        <button class="hire-button">Contratar Serviço</button>
+                    </div>
+
+                    <!-- Professional Card 6 -->
+                    <div class="professional-card">
+                        <div class="profile-header">
+                            <div class="profile-photo">
+                                <img src="../src/images/modelo foto perfil.png" alt="Guto Mendes">
+                            </div>
+                            <div class="profile-info">
+                                <h3>Guto Mendes</h3>
+                                <p class="profession">Pedreiro</p>
+                            </div>
+                        </div>
+                        <div class="rating">
+                            <div class="stars">
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star-half-stroke"></i>
+                            </div>
+                            <span class="rating-count">4.9 (127)</span>
+                        </div>
+                        <div class="card-detail">
+                            <img src="../src/images/maps.png" alt="Localização">
+                            <span>Várzea da Palma - MG</span>
+                        </div>
+                        <div class="card-detail">
+                            <img src="../src/images/relogio.png" alt="Disponibilidade">
+                            <span>Disponibilidade: Imediata</span>
+                        </div>
+                        <div class="verified">
+                            <img src="../src/images/verificado.png" alt="Verificado">
+                            <span>Verificado pelo Helpper</span>
+                        </div>
+                        <button class="hire-button">Contratar Serviço</button>
+                    </div>
+                </div>
+
+                <div id="view-more-container">
+                    <button id="view-more-button">Ver mais Profissionais</button>
+                </div>
+            </div>
+        </section>
+    </main>
+    
+    <footer>
+        <p>&copy; 2026 Helpper  |  Todos direitos reservados, conectando pessoas a serviços de qualidade.</p>
+    </footer>
+    
+    <!-- Modal de Seleção de Localização -->
+    <div id="location-modal" class="modal-overlay">
+        <div class="modal-container location-modal-container">
+            <button class="modal-close" id="close-location-modal">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            
+            <div class="modal-header">
+                <h2><i class="fa-solid fa-location-dot"></i> Escolha sua Localização</h2>
+            </div>
+            
+            <div class="location-search">
+                <input type="text" id="location-search-input" placeholder="Buscar cidade ou região...">
+                <i class="fa-solid fa-magnifying-glass"></i>
+            </div>
+            
+            <div class="location-list">
+                <div class="location-item" data-location="Várzea da Palma - MG">
+                    <i class="fa-solid fa-location-dot"></i>
+                    <span>Várzea da Palma - MG</span>
+                </div>
+                <div class="location-item" data-location="Belo Horizonte - MG">
+                    <i class="fa-solid fa-location-dot"></i>
+                    <span>Belo Horizonte - MG</span>
+                </div>
+                <div class="location-item" data-location="Contagem - MG">
+                    <i class="fa-solid fa-location-dot"></i>
+                    <span>Contagem - MG</span>
+                </div>
+                <div class="location-item" data-location="Betim - MG">
+                    <i class="fa-solid fa-location-dot"></i>
+                    <span>Betim - MG</span>
+                </div>
+                <div class="location-item" data-location="Montes Claros - MG">
+                    <i class="fa-solid fa-location-dot"></i>
+                    <span>Montes Claros - MG</span>
+                </div>
+                <div class="location-item" data-location="Uberlândia - MG">
+                    <i class="fa-solid fa-location-dot"></i>
+                    <span>Uberlândia - MG</span>
+                </div>
+                <div class="location-item" data-location="Juiz de Fora - MG">
+                    <i class="fa-solid fa-location-dot"></i>
+                    <span>Juiz de Fora - MG</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Contratação -->
+    <div id="hire-modal" class="modal-overlay">
+        <div class="modal-container">
+            <button class="modal-close" id="close-modal">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            
+            <div class="modal-header">
+                <h2>Contratar Profissional</h2>
+            </div>
+            
+            <div class="modal-professional-info">
+                <div class="modal-profile-photo">
+                    <img id="modal-prof-photo" src="../src/images/modelo foto perfil.png" alt="Profissional">
+                </div>
+                <div class="modal-profile-details">
+                    <h3 id="modal-prof-name">Nome do Profissional</h3>
+                    <p id="modal-prof-profession">Profissão</p>
+                    <div class="modal-rating">
+                        <div class="stars" id="modal-prof-stars">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star-half-stroke"></i>
+                        </div>
+                        <span id="modal-prof-rating">4.9 (127)</span>
+                    </div>
+                    <div class="modal-location">
+                        <img src="../src/images/maps.png" alt="Localização">
+                        <span id="modal-prof-location">Localização</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Sobre o Profissional -->
+            <div class="modal-about-section">
+                <h3>Sobre o Profissional</h3>
+                <p id="modal-prof-about">
+                    Profissional experiente com anos de atuação na área. Comprometido com a qualidade e satisfação do cliente.
+                </p>
+            </div>
+            
+            <!-- Trabalhos que realizo -->
+            <div class="modal-works-section">
+                <h3>Trabalhos que realizo</h3>
+                <div class="modal-works-grid" id="modal-prof-works">
+                    <div class="work-item">
+                        <img src="../src/images/pedreiro.png" alt="Trabalho 1">
+                    </div>
+                    <div class="work-item">
+                        <img src="../src/images/Eletricista.png" alt="Trabalho 2">
+                    </div>
+                    <div class="work-item">
+                        <img src="../src/images/Pintor.png" alt="Trabalho 3">
+                    </div>
+                </div>
+            </div>
+            
+            <form id="hire-form" class="modal-form">
+                <div class="form-group">
+                    <label for="service-description">Descrição do Problema *</label>
+                    <textarea 
+                        id="service-description" 
+                        name="service-description" 
+                        rows="4" 
+                        placeholder="Descreva detalhadamente o problema que você está enfrentando..."
+                        required
+                    ></textarea>
+                </div>
+                
+                <!-- Campo de Upload de Foto -->
+                <div class="form-group">
+                    <label for="problem-photo">Foto do Problema</label>
+                    <div class="photo-upload-container">
+                        <input 
+                            type="file" 
+                            id="problem-photo" 
+                            name="problem-photo" 
+                            accept="image/*"
+                            hidden
+                        >
+                        <div class="photo-upload-area" id="photo-upload-area">
+                            <i class="fa-solid fa-cloud-arrow-up"></i>
+                            <p class="upload-text">Clique ou arraste uma foto aqui</p>
+                            <p class="upload-hint">PNG, JPG ou JPEG (máx. 5MB)</p>
+                        </div>
+                        <div class="photo-preview-container" id="photo-preview-container" style="display: none;">
+                            <img id="photo-preview" src="" alt="Preview da foto">
+                            <button type="button" class="remove-photo-btn" id="remove-photo-btn">
+                                <i class="fa-solid fa-xmark"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="service-date">Data Desejada *</label>
+                        <input 
+                            type="date" 
+                            id="service-date" 
+                            name="service-date" 
+                            required
+                        >
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="service-time">Horário Preferencial *</label>
+                        <select id="service-time" name="service-time" required>
+                            <option value="">Selecione</option>
+                            <option value="manha">Manhã (08h - 12h)</option>
+                            <option value="tarde">Tarde (12h - 18h)</option>
+                            <option value="noite">Noite (18h - 22h)</option>
+                            <option value="flexivel">Horário Flexível</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="contact-name">Seu Nome *</label>
+                    <input 
+                        type="text" 
+                        id="contact-name" 
+                        name="contact-name" 
+                        placeholder="Digite seu nome completo"
+                        required
+                    >
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="contact-phone">Telefone *</label>
+                        <input 
+                            type="tel" 
+                            id="contact-phone" 
+                            name="contact-phone" 
+                            placeholder="(00) 00000-0000"
+                            required
+                        >
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="contact-email">E-mail</label>
+                        <input 
+                            type="email" 
+                            id="contact-email" 
+                            name="contact-email" 
+                            placeholder="seu@email.com"
+                        >
+                    </div>
+                </div>
+                
+                <div class="modal-actions">
+                    <button type="button" class="btn-cancel" id="cancel-hire">
+                        Cancelar
+                    </button>
+                    <button type="submit" class="btn-confirm">
+                        Confirmar Contratação
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <script src="../src/api-config.js"></script>
+    <script src="../src/auth-service.js"></script>
+    <script src="../src/profile-service.js"></script>
+    <script src="../src/script.js"></script>
+    <script src="../src/profile-menu.js"></script>
+    <script src="../src/profile-dropdown.js"></script>
+</body>
+</html>

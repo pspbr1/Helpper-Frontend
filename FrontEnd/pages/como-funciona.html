@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="../src/styles/home.css">
+    <link rel="stylesheet" href="../src/styles/style.css">
+    <link rel="stylesheet" href="../src/styles/buttons.css">
+    <link rel="stylesheet" href="../src/styles/header.css">
+    <link rel="stylesheet" href="../src/styles/como-funciona.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   
+   <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js" integrity="sha512-v2CJ7UaYy4JwqLDIrZUI/4hqeoQieOmAZNXBeQyjo21dadnwR+8ZaIJVT8EE2iyI61OV8e6M8PP2/4hpQINQ/g==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <title>Como Funciona - Helpper</title>
+</head>
+<body>
+    <header>
+        <nav id="navbar">
+            <a href="../index.html">
+                <img src="../src/images/hellper logo.png" alt="Helpper Logo" id="nav_logo">
+            </a>
+            <ul id="nav_list">
+                <li class="nav_item">
+                    <a href="../index.html">Inicio</a>
+                </li>
+                 <li class="nav_item active">
+                    <a href="como-funciona.html">Como funciona</a>
+                </li>
+                 <li class="nav_item">
+                    <a href="quem-somos.html">Quem somos</a>
+                </li>
+                 <li class="nav_item">
+                    <a href="lobby.html">Lobby</a>
+                </li>
+            </ul>
+            <div class="auth-buttons">
+                <button class="btn-login" onclick="window.location.href='login.html'">
+                    Entrar
+                </button>
+                <button class="btn-cadastro" onclick="window.location.href='cadastro.html'">
+                    Cadastrar-se
+                </button>
+            </div>
+            <button id="mobile_barras">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </nav>
+        <div id="mobile_menu">
+            <ul id="mobile_nav_list">
+                    <li class="nav_item">
+                        <a href="../index.html">Inicio</a>
+                    </li>
+                    <li class="nav_item">
+                        <a href="como-funciona.html">Como funciona</a>
+                    </li>
+                    <li class="nav_item">
+                        <a href="quem-somos.html">Quem somos</a>
+                    </li>
+                    <li class="nav_item">
+                        <a href="lobby.html">Lobby</a>
+                    </li>
+            </ul>
+            <div class="auth-buttons">
+                <button class="btn-login" onclick="window.location.href='login.html'">
+                    Entrar
+                </button>
+                <button class="btn-cadastro" onclick="window.location.href='cadastro.html'">
+                    Cadastrar-se
+                </button>
+            </div>
+        </div>
+    </header>
+    
+    <main id="como-funciona-page">
+        <!-- Hero Section -->
+        <section class="hero-section">
+            <div class="hero-content">
+                <h1 class="hero-title">Como Funciona</h1>
+                <p class="hero-subtitle">Descubra como é fácil conectar-se a profissionais qualificados na Helpper</p>
+            </div>
+        </section>
+
+        <!-- Para Quem é a Helpper -->
+        <section class="audience-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Para Quem é a Helpper?</h2>
+                    <div class="divider"></div>
+                </div>
+                <div class="audience-grid">
+                    <div class="audience-card">
+                        <div class="audience-icon">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <h3>Para Clientes</h3>
+                        <p>
+                            Você precisa de um serviço e quer encontrar profissionais confiáveis, verificados e bem avaliados?
+                            A Helpper é perfeita para você!
+                        </p>
+                        <ul class="audience-features">
+                            <li><i class="fas fa-check"></i> Encontre profissionais qualificados</li>
+                            <li><i class="fas fa-check"></i> Compare avaliações e preços</li>
+                            <li><i class="fas fa-check"></i> Contrate com segurança</li>
+                            <li><i class="fas fa-check"></i> Acompanhe o histórico de serviços</li>
+                        </ul>
+                    </div>
+
+                    <div class="audience-card">
+                        <div class="audience-icon">
+                            <i class="fas fa-briefcase"></i>
+                        </div>
+                        <h3>Para Profissionais</h3>
+                        <p>
+                            Você é um profissional qualificado e quer expandir seus negócios e alcançar mais clientes?
+                            A Helpper é a plataforma ideal!
+                        </p>
+                        <ul class="audience-features">
+                            <li><i class="fas fa-check"></i> Crie seu perfil profissional</li>
+                            <li><i class="fas fa-check"></i> Receba solicitações de clientes</li>
+                            <li><i class="fas fa-check"></i> Gerencie seus serviços</li>
+                            <li><i class="fas fa-check"></i> Construa sua reputação</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Passos para Usar a Plataforma -->
+        <section class="steps-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Como Usar a Helpper</h2>
+                    <div class="divider"></div>
+                </div>
+                <div class="steps-grid">
+                    <div class="step-card">
+                        <div class="step-icon">
+                            <i class="fas fa-user-plus"></i>
+                        </div>
+                        <h3 class="step-title">1. Cadastre-se</h3>
+                        <p class="step-description">
+                            Crie sua conta gratuita como cliente ou profissional. Forneça suas informações básicas e esteja pronto para começar.
+                        </p>
+                    </div>
+                    <div class="step-card">
+                        <div class="step-icon">
+                            <i class="fas fa-search"></i>
+                        </div>
+                        <h3 class="step-title">2. Encontre ou Ofereça Serviços</h3>
+                        <p class="step-description">
+                            Clientes: Busque por profissionais em diversas categorias. Profissionais: Configure seu perfil e aguarde oportunidades.
+                        </p>
+                    </div>
+                    <div class="step-card">
+                        <div class="step-icon">
+                            <i class="fas fa-handshake"></i>
+                        </div>
+                        <h3 class="step-title">3. Conecte-se</h3>
+                        <p class="step-description">
+                            Entre em contato diretamente com o profissional escolhido ou responda às solicitações de clientes interessados em seus serviços.
+                        </p>
+                    </div>
+                    <div class="step-card">
+                        <div class="step-icon">
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <h3 class="step-title">4. Avalie e Recomende</h3>
+                        <p class="step-description">
+                            Após o serviço, deixe sua avaliação. Isso ajuda a manter a qualidade e a confiança na nossa comunidade.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Processo Detalhado -->
+        <section class="process-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Processo Detalhado</h2>
+                    <div class="divider"></div>
+                </div>
+
+                <!-- Para Clientes -->
+                <div class="process-client">
+                    <h3><i class="fas fa-user"></i> Processo para Clientes</h3>
+                    <div class="process-steps">
+                        <div class="process-step">
+                            <div class="process-step-icon">
+                                <i class="fas fa-search"></i>
+                            </div>
+                            <div class="process-step-content">
+                                <h4>1. Busque por Serviços</h4>
+                                <p>Use nossa barra de busca ou navegue pelas categorias para encontrar o serviço que precisa.</p>
+                            </div>
+                        </div>
+
+                        <div class="process-step">
+                            <div class="process-step-icon">
+                                <i class="fas fa-filter"></i>
+                            </div>
+                            <div class="process-step-content">
+                                <h4>2. Compare Profissionais</h4>
+                                <p>Veja avaliações, preços, localização e experiência de cada profissional disponível.</p>
+                            </div>
+                        </div>
+
+                        <div class="process-step">
+                            <div class="process-step-icon">
+                                <i class="fas fa-comments"></i>
+                            </div>
+                            <div class="process-step-content">
+                                <h4>3. Entre em Contato</h4>
+                                <p>Converse diretamente com o profissional para esclarecer dúvidas e combinar detalhes.</p>
+                            </div>
+                        </div>
+
+                        <div class="process-step">
+                            <div class="process-step-icon">
+                                <i class="fas fa-calendar-check"></i>
+                            </div>
+                            <div class="process-step-content">
+                                <h4>4. Agende o Serviço</h4>
+                                <p>Defina data, horário e local do serviço diretamente com o profissional.</p>
+                            </div>
+                        </div>
+
+                        <div class="process-step">
+                            <div class="process-step-icon">
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <div class="process-step-content">
+                                <h4>5. Avalie Após o Serviço</h4>
+                                <p>Deixe sua avaliação honesta para ajudar outros clientes e manter a qualidade da plataforma.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Para Profissionais -->
+                <div class="process-professional">
+                    <h3><i class="fas fa-briefcase"></i> Processo para Profissionais</h3>
+                    <div class="process-steps">
+                        <div class="process-step">
+                            <div class="process-step-icon">
+                                <i class="fas fa-user-edit"></i>
+                            </div>
+                            <div class="process-step-content">
+                                <h4>1. Complete seu Perfil</h4>
+                                <p>Adicione fotos, descrição dos serviços, experiência e informações de contato.</p>
+                            </div>
+                        </div>
+
+                        <div class="process-step">
+                            <div class="process-step-icon">
+                                <i class="fas fa-tags"></i>
+                            </div>
+                            <div class="process-step-content">
+                                <h4>2. Defina seus Serviços</h4>
+                                <p>Configure os tipos de serviço que oferece, preços e disponibilidade.</p>
+                            </div>
+                        </div>
+
+                        <div class="process-step">
+                            <div class="process-step-icon">
+                                <i class="fas fa-bell"></i>
+                            </div>
+                            <div class="process-step-content">
+                                <h4>3. Receba Solicitações</h4>
+                                <p>Clientes interessados entrarão em contato através da plataforma.</p>
+                            </div>
+                        </div>
+
+                        <div class="process-step">
+                            <div class="process-step-icon">
+                                <i class="fas fa-handshake"></i>
+                            </div>
+                            <div class="process-step-content">
+                                <h4>4. Negocie e Execute</h4>
+                                <p>Converse com o cliente, combine detalhes e realize o serviço com qualidade.</p>
+                            </div>
+                        </div>
+
+                        <div class="process-step">
+                            <div class="process-step-icon">
+                                <i class="fas fa-chart-line"></i>
+                            </div>
+                            <div class="process-step-content">
+                                <h4>5. Construa sua Reputação</h4>
+                                <p>Receba avaliações positivas e aumente sua visibilidade na plataforma.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Benefícios -->
+        <section class="benefits-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Por Que Escolher a Helpper?</h2>
+                    <div class="divider"></div>
+                </div>
+                <div class="benefits-grid">
+                    <div class="benefit-card">
+                        <div class="benefit-icon">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <h4>Segurança Garantida</h4>
+                        <p>Profissionais verificados e sistema de avaliações para sua proteção.</p>
+                    </div>
+
+                    <div class="benefit-card">
+                        <div class="benefit-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <h4>Rapidez e Praticidade</h4>
+                        <p>Encontre profissionais disponíveis rapidamente, sem complicações.</p>
+                    </div>
+
+                    <div class="benefit-card">
+                        <div class="benefit-icon">
+                            <i class="fas fa-dollar-sign"></i>
+                        </div>
+                        <h4>Preços Competitivos</h4>
+                        <p>Compare preços e escolha a melhor opção para seu orçamento.</p>
+                    </div>
+
+                    <div class="benefit-card">
+                        <div class="benefit-icon">
+                            <i class="fas fa-headset"></i>
+                        </div>
+                        <h4>Suporte Especializado</h4>
+                        <p>Equipe dedicada para ajudar você em qualquer momento.</p>
+                    </div>
+
+                    <div class="benefit-card">
+                        <div class="benefit-icon">
+                            <i class="fas fa-mobile-alt"></i>
+                        </div>
+                        <h4>100% Mobile</h4>
+                        <p>Acesse a plataforma de qualquer lugar, a qualquer hora.</p>
+                    </div>
+
+                    <div class="benefit-card">
+                        <div class="benefit-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <h4>Comunidade Ativa</h4>
+                        <p>Junte-se a milhares de clientes e profissionais satisfeitos.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ -->
+        <section class="faq-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Perguntas Frequentes</h2>
+                    <div class="divider"></div>
+                </div>
+                <div class="faq-grid">
+                    <div class="faq-item">
+                        <h4><i class="fas fa-question-circle"></i> É gratuito usar a Helpper?</h4>
+                        <p>Sim! Cadastrar-se e buscar por profissionais é completamente gratuito. Os profissionais podem cobrar taxas de serviço conforme combinado.</p>
+                    </div>
+
+                    <div class="faq-item">
+                        <h4><i class="fas fa-question-circle"></i> Como sei se um profissional é confiável?</h4>
+                        <p>Verifique as avaliações, comentários de outros clientes e o histórico de serviços realizados na plataforma.</p>
+                    </div>
+
+                    <div class="faq-item">
+                        <h4><i class="fas fa-question-circle"></i> Posso cancelar um serviço?</h4>
+                        <p>Sim, mas recomendamos conversar diretamente com o profissional para combinar as condições de cancelamento.</p>
+                    </div>
+
+                    <div class="faq-item">
+                        <h4><i class="fas fa-question-circle"></i> Como entro em contato com um profissional?</h4>
+                        <p>Através do chat da plataforma ou pelos dados de contato fornecidos no perfil do profissional.</p>
+                    </div>
+
+                    <div class="faq-item">
+                        <h4><i class="fas fa-question-circle"></i> A Helpper garante a qualidade do serviço?</h4>
+                        <p>Não garantimos o resultado final, mas incentivamos avaliações honestas para manter a qualidade da comunidade.</p>
+                    </div>
+
+                    <div class="faq-item">
+                        <h4><i class="fas fa-question-circle"></i> Como funciona o sistema de pagamentos?</h4>
+                        <p>Os pagamentos são combinados diretamente entre cliente e profissional, fora da plataforma.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Call to Action -->
+        <section class="cta-section">
+            <div class="container">
+                <div class="cta-content">
+                    <h2 class="cta-title">Pronto para Começar?</h2>
+                    <p class="cta-description">
+                        Junte-se à Helpper hoje e faça parte de uma comunidade que valoriza qualidade e confiança.
+                    </p>
+                    <div class="cta-buttons">
+                        <button class="btn-primary" onclick="window.location.href='cadastro.html'">
+                            Cadastrar-se Agora
+                        </button>
+                        <button class="btn-secondary" onclick="window.location.href='lobby.html'">
+                            Explorar Serviços
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Helpper  |  Todos direitos reservados, conectando pessoas a serviços de qualidade.</p>
+    </footer>
+
+    <script src="../src/script.js"></script>
+</body>
+</html>

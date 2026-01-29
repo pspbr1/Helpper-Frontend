@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meu Perfil - Helpper</title>
+    <link rel="stylesheet" href="../src/styles/style.css">
+    <link rel="stylesheet" href="../src/styles/header.css">
+    <link rel="stylesheet" href="../src/styles/buttons.css">
+    <link rel="stylesheet" href="../src/styles/perfil.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+</head>
+<body>
+    <header>
+        <nav id="navbar">
+            <a href="../index.html">
+                <img src="../src/images/hellper logo.png" alt="Helpper Logo" id="nav_logo">
+            </a>
+            <ul id="nav_list">
+                <li class="nav_item">
+                    <a href="../index.html">Inicio</a>
+                </li>
+                <li class="nav_item">
+                    <a href="como-funciona.html">Como funciona</a>
+                </li>
+                <li class="nav_item">
+                    <a href="quem-somos.html">Quem somos</a>
+                </li>
+                <li class="nav_item active">
+                    <a href="lobby-logado.html">Lobby</a>
+                </li>
+            </ul>
+            <div class="profile-menu">
+                <button class="profile-btn" id="profile-menu-btn">
+                    <div class="profile-icon" data-profile-avatar>
+                        <i class="fa-solid fa-user"></i>
+                    </div>
+                    <span>Meu perfil</span>
+                    <i class="fa-solid fa-chevron-down"></i>
+                </button>
+                <div class="profile-dropdown" id="profile-dropdown" data-profile-dropdown>
+                    <a href="#editar" class="dropdown-item" data-action="edit-profile">
+                        Alterar perfil
+                    </a>
+                    <a href="lobby-logado.html" class="dropdown-item" data-role="prestador">
+                        Anunciar serviços
+                    </a>
+                    <a href="lobby-logado.html" class="dropdown-item" data-role="contratante">
+                        Procurar serviços
+                    </a>
+                    <a href="#" class="dropdown-item exit" data-action="logout">
+                        <i class="fa-solid fa-right-from-bracket"></i>
+                        Sair
+                    </a>
+                </div>
+            </div>
+            <button id="mobile_barras">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </nav>
+        <div id="mobile_menu">
+            <ul id="mobile_nav_list">
+                <li class="nav_item">
+                    <a href="../index.html">Inicio</a>
+                </li>
+                <li class="nav_item">
+                    <a href="como-funciona.html">Como funciona</a>
+                </li>
+                <li class="nav_item">
+                    <a href="quem-somos.html">Quem somos</a>
+                </li>
+                <li class="nav_item">
+                    <a href="lobby-logado.html">Lobby</a>
+                </li>
+            </ul>
+            <div class="profile-menu">
+                <button class="profile-btn" id="profile-menu-btn-mobile">
+                    <div class="profile-icon" data-profile-avatar>
+                        <i class="fa-solid fa-user"></i>
+                    </div>
+                    <span>Meu perfil</span>
+                    <i class="fa-solid fa-chevron-down"></i>
+                </button>
+                <div class="profile-dropdown" id="profile-dropdown-mobile" data-profile-dropdown>
+                    <a href="#editar" class="dropdown-item" data-action="edit-profile">
+                        Alterar perfil
+                    </a>
+                    <a href="lobby-logado.html" class="dropdown-item" data-role="prestador">
+                        Anunciar serviços
+                    </a>
+                    <a href="lobby-logado.html" class="dropdown-item" data-role="contratante">
+                        Procurar serviços
+                    </a>
+                    <a href="#" class="dropdown-item exit" data-action="logout">
+                        <i class="fa-solid fa-right-from-bracket"></i>
+                        Sair
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="profile-shell">
+        <section class="profile-card">
+            <div class="profile-avatar" id="profileAvatar">
+                <i class="fa-solid fa-user"></i>
+            </div>
+            <button class="photo-action" id="photoAction">
+                <i class="fa-solid fa-camera"></i>
+                Atualizar foto
+            </button>
+            <input type="file" id="photoInput" accept="image/*" hidden>
+
+            <h1 id="profileName">Carregando...</h1>
+            <p class="profile-role" id="profileRole">Perfil</p>
+
+            <div class="profile-highlight">
+                <div>
+                    <span class="label">Status</span>
+                    <strong id="profileStatus">Ativo</strong>
+                </div>
+                <div>
+                    <span class="label">Cadastro</span>
+                    <strong id="profileEmail">email@exemplo.com</strong>
+                </div>
+            </div>
+
+            <button class="btn-primary" id="editToggle">
+                <i class="fa-solid fa-pen"></i>
+                Editar perfil
+            </button>
+        </section>
+
+        <section class="profile-details">
+            <div class="details-header">
+                <div>
+                    <h2>Dados do perfil</h2>
+                    <p>Gerencie seus dados obrigatórios e informações adicionais em um único lugar.</p>
+                </div>
+                <span class="status-pill" id="editStatus">Visualização</span>
+            </div>
+
+            <div class="details-view" id="profileView">
+                <div class="detail-row">
+                    <span>Nome completo</span>
+                    <strong id="viewNome">-</strong>
+                </div>
+                <div class="detail-row">
+                    <span>CPF</span>
+                    <strong id="viewCpf">-</strong>
+                </div>
+                <div class="detail-row">
+                    <span>Email</span>
+                    <strong id="viewEmail">-</strong>
+                </div>
+                <div class="detail-row">
+                    <span>Telefone</span>
+                    <strong id="viewTelefone">Não informado</strong>
+                </div>
+                <div class="detail-row">
+                    <span>Endereço</span>
+                    <strong id="viewEndereco">Não informado</strong>
+                </div>
+                <div class="detail-row">
+                    <span>Data de nascimento</span>
+                    <strong id="viewNascimento">Não informado</strong>
+                </div>
+            </div>
+
+            <form class="details-form" id="profileForm">
+                <div class="form-section">
+                    <h3>Dados obrigatórios</h3>
+                    <div class="form-grid">
+                        <label class="form-field">
+                            Nome completo
+                            <input type="text" id="nameInput" required placeholder="Digite seu nome completo">
+                        </label>
+                        <label class="form-field">
+                            CPF
+                            <input type="text" id="cpfInput" required placeholder="000.000.000-00" maxlength="14">
+                        </label>
+                        <label class="form-field">
+                            Email
+                            <input type="email" id="emailInput" required placeholder="seu@email.com">
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h3>Informações adicionais</h3>
+                    <div class="form-grid">
+                        <label class="form-field">
+                            Telefone
+                            <input type="text" id="telefoneInput" placeholder="(00) 00000-0000" maxlength="15">
+                        </label>
+                        <label class="form-field">
+                            Endereço
+                            <input type="text" id="enderecoInput" placeholder="Rua, número, bairro e cidade">
+                        </label>
+                        <label class="form-field">
+                            Data de nascimento
+                            <input type="date" id="dataNascimentoInput">
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" class="btn-outline" id="cancelButton">Cancelar</button>
+                    <button type="submit" class="btn-primary" id="saveButton">Salvar alterações</button>
+                </div>
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Helpper  |  Todos direitos reservados, conectando pessoas a serviços de qualidade.</p>
+    </footer>
+
+    <script src="../src/api-config.js"></script>
+    <script src="../src/auth-service.js"></script>
+    <script src="../src/profile-service.js"></script>
+    <script src="../src/profile-menu.js"></script>
+    <script src="../src/profile-dropdown.js"></script>
+    <script src="../src/perfil-integrado.js"></script>
+</body>
+</html>
