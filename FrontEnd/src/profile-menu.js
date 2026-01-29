@@ -1,30 +1,23 @@
-$(document).ready(function() {
-    // Toggle do menu dropdown (desktop)
-    $('#profile-menu-btn').click(function(e) {
-        e.stopPropagation();
-        $('#profile-dropdown').toggleClass('active');
-        $(this).find('.fa-chevron-down').toggleClass('rotated');
-    });
+$(document).ready(function () {
+  $('.profile-menu').each(function () {
+    const $menu = $(this);
+    const $btn = $menu.find('.profile-btn').first();
+    const $dropdown = $menu.find('.profile-dropdown').first();
 
-    // Toggle do menu dropdown (mobile)
-    $('#profile-menu-btn-mobile').click(function(e) {
-        e.stopPropagation();
-        $('#profile-dropdown-mobile').toggleClass('active');
-        $(this).find('.fa-chevron-down').toggleClass('rotated');
-    });
+    if (!$btn.length || !$dropdown.length) return;
 
-    // Fechar dropdown ao clicar fora
-    $(document).click(function(e) {
-        if (!$(e.target).closest('.profile-menu').length) {
-            $('#profile-dropdown').removeClass('active');
-            $('#profile-dropdown-mobile').removeClass('active');
-            $('#profile-menu-btn').find('.fa-chevron-down').removeClass('rotated');
-            $('#profile-menu-btn-mobile').find('.fa-chevron-down').removeClass('rotated');
-        }
+    $btn.on('click', function (e) {
+      e.stopPropagation();
+      // Navega direto para o perfil do usuário
+      window.location.href = '/pages/perfil.html';
     });
+  });
 
-    // Prevenir fechamento ao clicar dentro do dropdown
-    $('#profile-dropdown').click(function(e) {
-        e.stopPropagation();
-    });
+  $(document).on('click', function () {
+    $('.profile-dropdown').removeClass('active');
+  });
+
+  $(document).on('click', '.profile-dropdown', function (e) {
+    e.stopPropagation();
+  });
 });

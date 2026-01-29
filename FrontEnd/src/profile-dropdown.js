@@ -1,61 +1,60 @@
 document.addEventListener('DOMContentLoaded', async () => {
-    if (!window.AuthService || !window.ApiService) {
-        return;
+  if (!window.AuthService || !window.ApiService) return;
+
+  const authButtons = document.querySelectorAll('.auth-buttons');
+  const profileMenus = document.querySelectorAll('.profile-menu');
+
+  // helpers
+  const show = (nodes) => nodes.forEach(n => (n.style.display = ''));
+  const hide = (nodes) => nodes.forEach(n => (n.style.display = 'none'));
+
+  // Se não estiver autenticado
+  if (!AuthService.isAuthenticated()) {
+    show(authButtons);
+    hide(profileMenus);
+    return;
+  }
+
+  // Está autenticado
+  hide(authButtons);
+  show(profileMenus);
+
+  let userData = AuthService.getUserData() || null;
+
+  // Se não tem userData completo, busca no backend
+  if ((!userData || !userData.id) && window.ProfileService) {
+    try {
+      userData = await ProfileService.getMyProfile();
+      if (userData) ApiService.setUserData(userData);
+    } catch (e) {
+      console.warn('Não foi possível carregar /usuarios/me para menu:', e);
     }
+  }
 
-    const avatarTargets = document.querySelectorAll('[data-profile-avatar]');
-    const dropdowns = document.querySelectorAll('[data-profile-dropdown]');
-    const editLinks = document.querySelectorAll('[data-action="edit-profile"]');
-    const logoutLinks = document.querySelectorAll('[data-action="logout"]');
+  const fotoPerfilUrl = userData?.fotoPerfilUrl;
 
-    let userData = AuthService.getUserData() || {};
+  // Avatar: atualiza qualquer elemento marcado com data-profile-avatar
+  document.querySelectorAll('[data-profile-avatar]').forEach((target) => {
+    if (!fotoPerfilUrl) return;
+    target.innerHTML = `<img src="${fotoPerfilUrl}" alt="Foto de perfil">`;
+  });
 
-    if (AuthService.isAuthenticated() && (!userData || !userData.id)) {
-        try {
-            if (window.ProfileService) {
-                userData = await ProfileService.getMyProfile();
-            }
-        } catch (error) {
-            console.warn('Não foi possível carregar dados do usuário para o menu.', error);
-        }
-    }
-
-    const fotoPerfilUrl = userData?.fotoPerfilUrl;
-    if (fotoPerfilUrl) {
-        avatarTargets.forEach((target) => {
-            target.innerHTML = `<img src="${fotoPerfilUrl}" alt="Foto de perfil">`;
-        });
-    }
-
-    const tipoUsuario = (userData?.tipoUsuario || '').toUpperCase();
-    dropdowns.forEach((dropdown) => {
-        const prestadorLinks = dropdown.querySelectorAll('[data-role="prestador"]');
-        const contratanteLinks = dropdown.querySelectorAll('[data-role="contratante"]');
-
-        prestadorLinks.forEach((link) => {
-            link.style.display = !tipoUsuario || tipoUsuario.includes('PRESTADOR') ? 'flex' : 'none';
-        });
-
-        contratanteLinks.forEach((link) => {
-            link.style.display = !tipoUsuario || tipoUsuario.includes('CONTRATANTE') ? 'flex' : 'none';
-        });
+  // Links por role (PRESTADOR/CONTRATANTE)
+  const tipoUsuario = String(userData?.tipoUsuario || userData?.tipo || '').toUpperCase();
+  document.querySelectorAll('[data-profile-dropdown]').forEach((dropdown) => {
+    dropdown.querySelectorAll('[data-role="prestador"]').forEach((el) => {
+      el.style.display = tipoUsuario.includes('PRESTADOR') ? 'flex' : 'none';
     });
-
-    editLinks.forEach((link) => {
-        link.addEventListener('click', (event) => {
-            if (window.toggleProfileEditMode) {
-                event.preventDefault();
-                window.toggleProfileEditMode(true);
-            }
-        });
+    dropdown.querySelectorAll('[data-role="contratante"]').forEach((el) => {
+      el.style.display = tipoUsuario.includes('CONTRATANTE') ? 'flex' : 'none';
     });
+  });
 
-    logoutLinks.forEach((link) => {
-        link.addEventListener('click', (event) => {
-            event.preventDefault();
-            if (confirm('Tem certeza que deseja sair?')) {
-                AuthService.logout();
-            }
-        });
+  // Logout
+  document.querySelectorAll('[data-action="logout"]').forEach((link) => {
+    link.addEventListener('click', (e) => {
+      e.preventDefault();
+      if (confirm('Tem certeza que deseja sair?')) AuthService.logout();
     });
+  });
 });

@@ -20,6 +20,10 @@ header{
     object-fit: contain;
 }
 
+#navbar{
+    gap: 12px;
+}
+
 #nav_list{
     list-style: none;
     display: flex;
@@ -160,6 +164,12 @@ header{
     display: none;
 }
 
+.profile-menu {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
 #mobile_menu{
     display: none;
     position: absolute;
@@ -178,6 +188,7 @@ header{
     #navbar .auth-buttons{
         display: none;
     }
+    .profile-menu{ display:flex; }
     
     #mobile_barras{
         display: block;
@@ -244,6 +255,11 @@ header{
 
     #mobile_barras {
         font-size: 1.3rem;
+    }
+
+    .profile-icon {
+        width: 36px;
+        height: 36px;
     }
 
     #mobile_menu {
@@ -335,4 +351,101 @@ header{
         padding: 10px 16px;
         font-size: 0.9rem;
     }
+}
+
+/* Safety: ensure mobile menu hidden by default and auth-buttons toggle correctly */
+#mobile_menu {
+    display: none !important;
+}
+
+#mobile_menu.active {
+    display: flex !important;
+}
+
+@media screen and (max-width: 1170px) {
+    /* hide desktop auth and show mobile auth explicitly */
+    #navbar .auth-buttons { display: none !important; }
+    #mobile_menu .auth-buttons { display: flex !important; flex-direction: column; align-items: center; gap: 12px; }
+}
+
+/* No header.css, certifique-se que estas classes existam: */
+
+.profile-menu {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.profile-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: none;
+  border: 1px solid #ddd;
+  border-radius: 20px;
+  padding: 6px 12px;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.profile-btn:hover {
+  background: #f5f5f5;
+}
+
+.profile-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #eee;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.profile-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.profile-dropdown {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  background: white;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  min-width: 200px;
+  z-index: 1000;
+  display: none;
+}
+
+.profile-dropdown.active {
+  display: block;
+}
+
+.dropdown-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 16px;
+  color: #333;
+  text-decoration: none;
+  border-bottom: 1px solid #f0f0f0;
+  transition: background 0.2s;
+}
+
+.dropdown-item:hover {
+  background: #f8f9fa;
+}
+
+.dropdown-item.exit {
+  color: #dc3545;
+}
+
+.profile-btn .fa-chevron-down.rotated {
+  transform: rotate(180deg);
+  transition: transform 0.3s;
 }

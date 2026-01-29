@@ -13,45 +13,28 @@
 <body>
     <header>
         <nav id="navbar">
-            <a href="../index.html">
-                <img src="../src/images/hellper logo.png" alt="Helpper Logo" id="nav_logo">
-            </a>
+            <div class="logo-container">
+                <a href="/index.html" target="_self">
+                    <img src="/src/images/hellper logo.png" alt="Helpper Logo" id="nav_logo">
+                </a>
+            </div>
             <ul id="nav_list">
-                <li class="nav_item">
-                    <a href="../index.html">Inicio</a>
-                </li>
-                <li class="nav_item">
-                    <a href="como-funciona.html">Como funciona</a>
-                </li>
-                <li class="nav_item">
-                    <a href="quem-somos.html">Quem somos</a>
-                </li>
-                <li class="nav_item">
-                    <a href="lobby.html">Lobby</a>
-                </li>
+                <li class="nav_item"><a href="/index.html" target="_self">Inicio</a></li>
+                <li class="nav_item"><a href="/pages/como-funciona.html" target="_self">Como funciona</a></li>
+                <li class="nav_item"><a href="/pages/quem-somos.html" target="_self">Quem somos</a></li>
+                <li class="nav_item"><a href="/pages/lobby.html" target="_self">Lobby</a></li>
             </ul>
             <div class="profile-menu">
-                <button class="profile-btn" id="profile-menu-btn">
-                    <div class="profile-icon">
+                <button class="profile-btn" id="profile-menu-btn" onclick="window.location.href='/pages/perfil.html'; return false;" aria-label="Meu perfil">
+                    <div class="profile-icon" data-profile-avatar>
                         <i class="fa-solid fa-user"></i>
                     </div>
-                    <span>Meu perfil</span>
-                    <i class="fa-solid fa-chevron-down"></i>
                 </button>
                 <div class="profile-dropdown" id="profile-dropdown">
-                    <a href="perfil-profissional-view.html" class="dropdown-item">
-                        Perfil profissional
-                    </a>
-                    <a href="perfil-cliente-view.html" class="dropdown-item">
-                        Perfil Cliente
-                    </a>
-                    <a href="#" class="dropdown-item">
-                        Configurações
-                    </a>
-                    <a href="#" class="dropdown-item exit" onclick="handleLogout(event)">
-                        <i class="fa-solid fa-right-from-bracket"></i>
-                        Sair
-                    </a>
+                    <a href="/pages/perfil-profissional-view.html" class="dropdown-item" target="_self">Perfil profissional</a>
+                    <a href="/pages/perfil-cliente-view.html" class="dropdown-item" target="_self">Perfil Cliente</a>
+                    <a href="#" class="dropdown-item" target="_self">Configurações</a>
+                    <a href="#" class="dropdown-item exit" onclick="handleLogout(event)" target="_self"><i class="fa-solid fa-right-from-bracket"></i>Sair</a>
                 </div>
             </div>
         </nav>
@@ -60,7 +43,7 @@
     <main class="profile-container">
         <!-- Banner Azul -->
         <div class="profile-banner">
-            <a href="perfil-profissional-edit.html" class="edit-btn">
+            <a href="perfil-profissional-edit.html" class="edit-btn" target="_self">
                 <i class="fas fa-pen"></i>
             </a>
         </div>
@@ -78,7 +61,7 @@
                 <i class="fa-solid fa-circle-check verified-icon"></i>
                 <h1 id="userName">Carregando...</h1>
             </div>
-            <a href="https://wa.me/" class="whatsapp-btn" target="_blank">
+            <a href="https://wa.me/" class="whatsapp-btn" target="_self">
                 <i class="fa-brands fa-whatsapp"></i>
             </a>
         </div>
@@ -188,56 +171,14 @@
         <p>&copy; 2026 Helpper  |  Todos direitos reservados, conectando pessoas a serviços de qualidade.</p>
     </footer>
 
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js" integrity="sha512-v2CJ7UaYy4JwqLDIrZUI/4hqeoQieOmAZNXBeQyjo21dadnwR+8ZaIJVT8EE2iyI61OV8e6M8PP2/4hpQINQ/g==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-    
-    <!-- Scripts - ORDEM IMPORTANTE -->
-    <!-- 1. API Config -->
-    <script src="../src/api-config.js"></script>
-    
-    <!-- 2. Auth Service -->
-    <script src="../src/auth-service.js"></script>
-    
-    <!-- 3. Profile Service -->
-    <script src="../src/profile-service.js"></script>
-    
-    <!-- 4. Profile Menu -->
-    <script src="../src/profile-menu.js"></script>
-    
-    <!-- Script de carregamento do perfil -->
+    <script src="/src/api-config.js"></script>
+    <script src="/src/script.js"></script>
+    <script src="/src/auth-service.js"></script>
+    <script src="/src/profile-service.js"></script>
+    <script src="/src/profile-menu.js"></script>
     <script>
-        // Verificar autenticação e carregar dados
-        document.addEventListener('DOMContentLoaded', async function() {
-            if (!AuthService.isAuthenticated()) {
-                alert('Você precisa estar logado para ver esta página.');
-                window.location.href = 'login.html';
-                return;
-            }
-            
-            try {
-                const userData = await ProfileService.getMyProfile();
-                
-                // Atualizar nome
-                if (userData.nome) {
-                    document.getElementById('userName').textContent = userData.nome;
-                }
-                
-                // Atualizar foto de perfil
-                if (userData.fotoPerfilUrl) {
-                    document.getElementById('profilePhotoView').innerHTML = 
-                        `<img src="${userData.fotoPerfilUrl}" alt="Foto de Perfil" style="width: 100%; height: 100%; object-fit: cover; border-radius: 50%;">`;
-                }
-            } catch (error) {
-                console.error('Erro ao carregar perfil:', error);
-                document.getElementById('userName').textContent = 'Erro ao carregar';
-            }
-        });
-        
-        function handleLogout(event) {
-            event.preventDefault();
-            if (confirm('Tem certeza que deseja sair?')) {
-                AuthService.logout();
-            }
-        }
+        // Unificado: redirecionando para perfil único
+        window.location.replace('/pages/perfil.html');
     </script>
 </body>
 </html>

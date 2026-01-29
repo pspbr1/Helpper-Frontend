@@ -14,45 +14,28 @@
 <body>
     <header>
         <nav id="navbar">
-            <a href="../index.html">
-                <img src="../src/images/hellper logo.png" alt="Helpper Logo" id="nav_logo">
-            </a>
+            <div class="logo-container">
+                <a href="/index.html" target="_self">
+                    <img src="/src/images/hellper logo.png" alt="Helpper Logo" id="nav_logo">
+                </a>
+            </div>
             <ul id="nav_list">
-                <li class="nav_item">
-                    <a href="../index.html">Inicio</a>
-                </li>
-                <li class="nav_item">
-                    <a href="como-funciona.html">Como funciona</a>
-                </li>
-                <li class="nav_item">
-                    <a href="quem-somos.html">Quem somos</a>
-                </li>
-                <li class="nav_item">
-                    <a href="lobby.html">Lobby</a>
-                </li>
+                <li class="nav_item"><a href="/index.html" target="_self">Inicio</a></li>
+                <li class="nav_item"><a href="/pages/como-funciona.html" target="_self">Como funciona</a></li>
+                <li class="nav_item"><a href="/pages/quem-somos.html" target="_self">Quem somos</a></li>
+                <li class="nav_item"><a href="/pages/lobby.html" target="_self">Lobby</a></li>
             </ul>
             <div class="profile-menu">
-                <button class="profile-btn" id="profile-menu-btn">
-                    <div class="profile-icon">
+                <button class="profile-btn" id="profile-menu-btn" onclick="window.location.href='/pages/perfil.html'; return false;" aria-label="Meu perfil">
+                    <div class="profile-icon" data-profile-avatar>
                         <i class="fa-solid fa-user"></i>
                     </div>
-                    <span>Meu perfil</span>
-                    <i class="fa-solid fa-chevron-down"></i>
                 </button>
                 <div class="profile-dropdown" id="profile-dropdown">
-                    <a href="perfil-profissional-view.html" class="dropdown-item">
-                        Perfil profissional
-                    </a>
-                    <a href="perfil-cliente-view.html" class="dropdown-item">
-                        Perfil Cliente
-                    </a>
-                    <a href="#" class="dropdown-item">
-                        Configurações
-                    </a>
-                    <a href="#" class="dropdown-item exit" onclick="handleLogout(event)">
-                        <i class="fa-solid fa-right-from-bracket"></i>
-                        Sair
-                    </a>
+                    <a href="/pages/perfil-profissional-view.html" class="dropdown-item" target="_self">Perfil profissional</a>
+                    <a href="/pages/perfil-cliente-view.html" class="dropdown-item" target="_self">Perfil Cliente</a>
+                    <a href="#" class="dropdown-item" target="_self">Configurações</a>
+                    <a href="#" class="dropdown-item exit" onclick="handleLogout(event)" target="_self"><i class="fa-solid fa-right-from-bracket"></i>Sair</a>
                 </div>
             </div>
         </nav>
@@ -80,7 +63,7 @@
                 <i class="fa-solid fa-circle-check verified-icon"></i>
                 <h1 id="profile-display-name">Seu Nome</h1>
             </div>
-            <a href="https://wa.me/" class="whatsapp-btn" target="_blank">
+            <a href="https://wa.me/" class="whatsapp-btn" target="_self">
                 <i class="fa-brands fa-whatsapp"></i>
             </a>
         </div>
@@ -190,18 +173,12 @@
     </footer>
 
     <!-- Scripts - ORDEM IMPORTANTE -->
-    <!-- 1. API Config -->
-    <script src="../src/api-config.js"></script>
-    
-    <!-- 2. Auth Service -->
-    <script src="../src/auth-service.js"></script>
-    
-    <!-- 3. Profile Service -->
-    <script src="../src/profile-service.js"></script>
-    
-    <!-- 4. Scripts específicos -->
-    <script src="../src/perfil-profissional-edit-integrado.js"></script>
-    <script src="../src/profile-menu.js"></script>
+    <script src="/src/api-config.js"></script>
+    <script src="/src/script.js"></script>
+    <script src="/src/auth-service.js"></script>
+    <script src="/src/profile-service.js"></script>
+    <script src="/src/profile-menu.js"></script>
+    <script src="/src/perfil-profissional-edit-integrado.js"></script>
     
     <!-- Script de Logout -->
     <script>

@@ -1,328 +1,272 @@
-const profileAvatar = document.getElementById('profileAvatar');
-const photoInput = document.getElementById('photoInput');
-const photoAction = document.getElementById('photoAction');
-const editToggle = document.getElementById('editToggle');
-const profileForm = document.getElementById('profileForm');
-const profileView = document.getElementById('profileView');
-const editStatus = document.getElementById('editStatus');
-const saveButton = document.getElementById('saveButton');
-const cancelButton = document.getElementById('cancelButton');
+document.addEventListener('DOMContentLoaded', () => {
+  const profileForm = document.getElementById('profileForm');
+  if (!profileForm) return;
 
-const nameInput = document.getElementById('nameInput');
-const cpfInput = document.getElementById('cpfInput');
-const emailInput = document.getElementById('emailInput');
-const telefoneInput = document.getElementById('telefoneInput');
-const enderecoInput = document.getElementById('enderecoInput');
-const dataNascimentoInput = document.getElementById('dataNascimentoInput');
+  if (!ApiService.isAuthenticated()) {
+    alert('Você precisa estar logado para acessar seu perfil.');
+    window.location.href = 'login.html';
+    return;
+  }
 
-const viewNome = document.getElementById('viewNome');
-const viewCpf = document.getElementById('viewCpf');
-const viewEmail = document.getElementById('viewEmail');
-const viewTelefone = document.getElementById('viewTelefone');
-const viewEndereco = document.getElementById('viewEndereco');
-const viewNascimento = document.getElementById('viewNascimento');
-const profileName = document.getElementById('profileName');
-const profileRole = document.getElementById('profileRole');
-const profileEmail = document.getElementById('profileEmail');
+  // Elementos (mantendo seus IDs)
+  const profileAvatar = document.getElementById('profileAvatar');
+  const photoInput = document.getElementById('photoInput');
+  const photoAction = document.getElementById('photoAction');
 
-let userData = null;
-let userId = null;
+  const editToggle = document.getElementById('editToggle');
+  const profileView = document.getElementById('profileView');
+  const editStatus = document.getElementById('editStatus');
 
-const extrasStorageKey = (id) => `helpper-profile-extras-${id}`;
+  const saveButton = document.getElementById('saveButton');
+  const cancelButton = document.getElementById('cancelButton');
 
-function setViewMode(isEditing) {
-    if (isEditing) {
-        profileForm.classList.add('active');
-        profileView.classList.add('hidden');
-        editStatus.textContent = 'Editando';
-        editToggle.innerHTML = '<i class="fa-solid fa-eye"></i> Visualizar perfil';
-    } else {
-        profileForm.classList.remove('active');
-        profileView.classList.remove('hidden');
-        editStatus.textContent = 'Visualização';
-        editToggle.innerHTML = '<i class="fa-solid fa-pen"></i> Editar perfil';
+  const nameInput = document.getElementById('nameInput');
+  const cpfInput = document.getElementById('cpfInput');
+  const emailInput = document.getElementById('emailInput');
+  const telefoneInput = document.getElementById('telefoneInput');
+  const enderecoInput = document.getElementById('enderecoInput');
+  const dataNascimentoInput = document.getElementById('dataNascimentoInput');
+
+  const viewNome = document.getElementById('viewNome');
+  const viewCpf = document.getElementById('viewCpf');
+  const viewEmail = document.getElementById('viewEmail');
+  const viewTelefone = document.getElementById('viewTelefone');
+  const viewEndereco = document.getElementById('viewEndereco');
+  const viewNascimento = document.getElementById('viewNascimento');
+
+  const profileName = document.getElementById('profileName');
+  const profileRole = document.getElementById('profileRole');
+  const profileEmail = document.getElementById('profileEmail');
+
+  if (cpfInput) cpfInput.type = 'text';
+  if (telefoneInput) telefoneInput.type = 'text';
+
+  const extrasStorageKey = (id) => `helpper-profile-extras-${id}`;
+
+  const loadExtras = (id) => {
+    try {
+      const raw = localStorage.getItem(extrasStorageKey(id));
+      return raw ? JSON.parse(raw) : {};
+    } catch {
+      return {};
     }
-}
+  };
 
-function updateViewFields(data, extras = {}) {
+  const saveExtras = (id, extras) => {
+    localStorage.setItem(extrasStorageKey(id), JSON.stringify(extras));
+  };
+
+  const formatCPF = (cpf) => {
+    const digits = String(cpf || '').replace(/\D/g, '').slice(0, 11);
+    if (digits.length !== 11) return digits;
+    return digits.replace(/(\d{3})(\d{3})(\d{3})(\d{2})/, '$1.$2.$3-$4');
+  };
+
+  const formatPhone = (phone) => {
+    const digits = String(phone || '').replace(/\D/g, '').slice(0, 11);
+    if (digits.length === 11) return digits.replace(/(\d{2})(\d{5})(\d{4})/, '($1) $2-$3');
+    if (digits.length === 10) return digits.replace(/(\d{2})(\d{4})(\d{4})/, '($1) $2-$3');
+    return digits;
+  };
+
+  const setAvatar = (url) => {
+    // deprecated: replaced by loadAvatar for token/CORS-safe loading
+    loadAvatar(url);
+  };
+
+  async function loadAvatar(url) {
+    if (!profileAvatar) return;
+    // show fallback first
+    profileAvatar.innerHTML = '<div class="avatar-fallback"><i class="fa-solid fa-user"></i></div>';
+
+    if (!url) return;
+
+    try {
+      // try fetch with auth if token present
+      const headers = {};
+      const token = ApiService.getToken ? ApiService.getToken() : localStorage.getItem('authToken');
+      if (token) headers.Authorization = `Bearer ${token}`;
+
+      const resp = await fetch(url, { headers });
+      if (!resp.ok) throw new Error('Imagem não disponível');
+
+      const blob = await resp.blob();
+      const objectUrl = URL.createObjectURL(blob);
+      const img = document.createElement('img');
+      img.src = objectUrl;
+      img.alt = 'Foto de perfil';
+      img.onload = () => {
+        // replace fallback with image
+        profileAvatar.innerHTML = '';
+        profileAvatar.appendChild(img);
+        // revoke after a minute
+        setTimeout(() => URL.revokeObjectURL(objectUrl), 60000);
+      };
+      img.onerror = () => {
+        profileAvatar.innerHTML = '<div class="avatar-fallback"><i class="fa-solid fa-user"></i></div>';
+      };
+    } catch (err) {
+      profileAvatar.innerHTML = '<div class="avatar-fallback"><i class="fa-solid fa-user"></i></div>';
+    }
+  }
+
+  const setViewMode = (isEditing) => {
+    if (isEditing) {
+      profileForm.classList.add('active');
+      profileView?.classList.add('hidden');
+      if (editStatus) editStatus.textContent = 'Editando';
+      if (editToggle) editToggle.innerHTML = '<i class="fa-solid fa-eye"></i> Visualizar perfil';
+    } else {
+      profileForm.classList.remove('active');
+      profileView?.classList.remove('hidden');
+      if (editStatus) editStatus.textContent = 'Visualização';
+      if (editToggle) editToggle.innerHTML = '<i class="fa-solid fa-pen"></i> Editar perfil';
+    }
+  };
+
+  const updateViewFields = (data, extras = {}) => {
     const nome = data?.nome || 'Não informado';
     const cpf = data?.cpf ? formatCPF(data.cpf) : 'Não informado';
     const email = data?.email || 'Não informado';
 
-    viewNome.textContent = nome;
-    viewCpf.textContent = cpf;
-    viewEmail.textContent = email;
-    viewTelefone.textContent = extras.telefone ? formatPhone(extras.telefone) : 'Não informado';
-    viewEndereco.textContent = extras.endereco || 'Não informado';
-    viewNascimento.textContent = extras.dataNascimento || 'Não informado';
+    if (viewNome) viewNome.textContent = nome;
+    if (viewCpf) viewCpf.textContent = cpf;
+    if (viewEmail) viewEmail.textContent = email;
 
-    profileName.textContent = nome;
-    profileRole.textContent = data?.tipoUsuario ? `Perfil ${data.tipoUsuario.toLowerCase()}` : 'Perfil';
-    profileEmail.textContent = email;
-}
+    if (viewTelefone) viewTelefone.textContent = extras.telefone ? formatPhone(extras.telefone) : 'Não informado';
+    if (viewEndereco) viewEndereco.textContent = extras.endereco || 'Não informado';
+    if (viewNascimento) viewNascimento.textContent = extras.dataNascimento || 'Não informado';
 
-function loadExtras(id) {
-    try {
-        const raw = localStorage.getItem(extrasStorageKey(id));
-        return raw ? JSON.parse(raw) : {};
-    } catch (error) {
-        console.warn('Não foi possível ler dados adicionais do perfil.', error);
-        return {};
+    if (profileName) profileName.textContent = nome;
+    if (profileEmail) profileEmail.textContent = email;
+
+    const tipo = data?.tipoUsuario || data?.tipo;
+    if (profileRole) profileRole.textContent = tipo ? `Perfil ${String(tipo).toLowerCase()}` : 'Perfil';
+  };
+
+  // Máscaras
+  cpfInput?.addEventListener('input', (e) => (e.target.value = HelpperUtils.normalizeCpfMasked(e.target.value)));
+  telefoneInput?.addEventListener('input', (e) => (e.target.value = HelpperUtils.normalizePhoneMasked(e.target.value)));
+
+  let userData = null;
+  let userId = null;
+
+  async function init() {
+    userData = await ProfileService.getMyProfile();
+    userId = userData?.id;
+
+    const extras = userId ? loadExtras(userId) : {};
+
+    if (nameInput) nameInput.value = userData?.nome || '';
+    if (cpfInput) cpfInput.value = userData?.cpf ? formatCPF(userData.cpf) : '';
+    if (emailInput) emailInput.value = userData?.email || '';
+
+    if (telefoneInput) telefoneInput.value = extras.telefone ? formatPhone(extras.telefone) : '';
+    if (enderecoInput) enderecoInput.value = extras.endereco || '';
+    if (dataNascimentoInput) dataNascimentoInput.value = extras.dataNascimento || '';
+
+    updateViewFields(userData, extras);
+    setAvatar(userData?.fotoPerfilUrl);
+
+    setViewMode(false);
+
+    if (window.location.hash === '#editar') {
+      setViewMode(true);
+      profileForm.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
-}
+  }
 
-function saveExtras(id, extras) {
-    localStorage.setItem(extrasStorageKey(id), JSON.stringify(extras));
-}
+  editToggle?.addEventListener('click', () => {
+    const isEditing = !profileForm.classList.contains('active');
+    setViewMode(isEditing);
+  });
 
-function setAvatar(url) {
-    if (url) {
-        profileAvatar.innerHTML = `<img src="${url}" alt="Foto de perfil">`;
-    } else {
-        profileAvatar.innerHTML = '<i class="fa-solid fa-user"></i>';
-    }
-}
+  cancelButton?.addEventListener('click', () => {
+    if (!userData || !userId) return;
+    const extras = loadExtras(userId);
 
-function bindMasks() {
-    cpfInput.addEventListener('input', (event) => {
-        let value = event.target.value.replace(/\D/g, '');
-        value = value.replace(/(\d{3})(\d)/, '$1.$2');
-        value = value.replace(/(\d{3})(\d)/, '$1.$2');
-        value = value.replace(/(\d{3})(\d{1,2})$/, '$1-$2');
-        event.target.value = value;
-    });
+    if (nameInput) nameInput.value = userData.nome || '';
+    if (cpfInput) cpfInput.value = userData.cpf ? formatCPF(userData.cpf) : '';
+    if (emailInput) emailInput.value = userData.email || '';
 
-    telefoneInput.addEventListener('input', (event) => {
-        let value = event.target.value.replace(/\D/g, '');
-        if (value.length > 2) {
-            value = value.replace(/(\d{2})(\d)/, '($1) $2');
-        }
-        if (value.length > 10) {
-            value = value.replace(/(\d{5})(\d)/, '$1-$2');
-        } else {
-            value = value.replace(/(\d{4})(\d)/, '$1-$2');
-        }
-        event.target.value = value;
-    });
-}
+    if (telefoneInput) telefoneInput.value = extras.telefone ? formatPhone(extras.telefone) : '';
+    if (enderecoInput) enderecoInput.value = extras.endereco || '';
+    if (dataNascimentoInput) dataNascimentoInput.value = extras.dataNascimento || '';
 
-function validateRequiredFields() {
-    const name = nameInput.value.trim();
-    const cpf = cpfInput.value.trim();
-    const email = emailInput.value.trim();
+    setViewMode(false);
+  });
 
-    if (!name || name.length < 3) {
-        alert('Por favor, insira um nome válido (mínimo 3 caracteres).');
-        nameInput.focus();
-        return false;
-    }
+  photoAction?.addEventListener('click', () => photoInput?.click());
 
-    if (!cpf || !validarCPF(cpf)) {
-        alert('Por favor, insira um CPF válido.');
-        cpfInput.focus();
-        return false;
-    }
+  photoInput?.addEventListener('change', async (event) => {
+    const file = event.target.files?.[0];
+    if (!file || !userId) return;
 
-    if (!email || !validarEmail(email)) {
-        alert('Por favor, insira um e-mail válido.');
-        emailInput.focus();
-        return false;
-    }
+    const validTypes = ['image/jpeg', 'image/jpg', 'image/png'];
+    if (!validTypes.includes(file.type)) return alert('Selecione PNG/JPG/JPEG.');
 
-    return true;
-}
+    const maxSize = 5 * 1024 * 1024;
+    if (file.size > maxSize) return alert('Máximo 5MB.');
 
-async function initProfile() {
-    if (!AuthService.isAuthenticated()) {
-        alert('Você precisa estar logado para acessar seu perfil.');
-        window.location.href = 'login.html';
-        return;
-    }
+    // preview
+    const reader = new FileReader();
+    reader.onload = (e) => setAvatar(e.target.result);
+    reader.readAsDataURL(file);
 
     try {
-        userData = await ProfileService.getMyProfile();
-        userId = userData.id;
-
-        const extras = loadExtras(userId);
-
-        nameInput.value = userData.nome || '';
-        cpfInput.value = userData.cpf ? formatCPF(userData.cpf) : '';
-        emailInput.value = userData.email || '';
-
-        telefoneInput.value = extras.telefone ? formatPhone(extras.telefone) : '';
-        enderecoInput.value = extras.endereco || '';
-        dataNascimentoInput.value = extras.dataNascimento || '';
-
-        updateViewFields(userData, extras);
-        setAvatar(userData.fotoPerfilUrl);
-    } catch (error) {
-        console.error('Erro ao carregar perfil:', error);
-        alert('Não foi possível carregar seu perfil. Tente novamente mais tarde.');
+      await ProfileService.uploadProfilePhoto(userId, file);
+      alert('Foto atualizada!');
+    } catch (e) {
+      console.error(e);
+      alert(e?.message || 'Erro ao enviar foto.');
     }
-}
+  });
 
-if (photoAction) {
-    photoAction.addEventListener('click', () => {
-        photoInput.click();
-    });
-}
+  profileForm.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    if (!userId) return;
 
-if (photoInput) {
-    photoInput.addEventListener('change', async (event) => {
-        const file = event.target.files[0];
-        if (!file || !userId) {
-            return;
-        }
+    const nome = (nameInput?.value || '').trim();
+    const cpfRaw = (cpfInput?.value || '').replace(/\D/g, '').slice(0, 11);
+    const email = (emailInput?.value || '').trim();
 
-        const validTypes = ['image/jpeg', 'image/jpg', 'image/png'];
-        if (!validTypes.includes(file.type)) {
-            alert('Por favor, selecione apenas arquivos de imagem (PNG, JPG ou JPEG).');
-            return;
-        }
+    if (!nome || nome.length < 3) return alert('Nome inválido.');
+    if (!cpfRaw || cpfRaw.length !== 11 || !HelpperUtils.validarCPF(cpfRaw)) return alert('CPF inválido.');
+    if (!HelpperUtils.validarEmail(email)) return alert('Email inválido.');
 
-        const maxSize = 5 * 1024 * 1024;
-        if (file.size > maxSize) {
-            alert('O arquivo é muito grande. O tamanho máximo permitido é 5MB.');
-            return;
-        }
+    const extras = {
+      telefone: (telefoneInput?.value || '').replace(/\D/g, '').slice(0, 11),
+      endereco: (enderecoInput?.value || '').trim(),
+      dataNascimento: dataNascimentoInput?.value || ''
+    };
 
-        const reader = new FileReader();
-        reader.onload = (e) => {
-            setAvatar(e.target.result);
-        };
-        reader.readAsDataURL(file);
-
-        try {
-            await ProfileService.uploadProfilePhoto(userId, file);
-            alert('Foto de perfil atualizada com sucesso!');
-        } catch (error) {
-            console.error('Erro ao fazer upload da foto:', error);
-            alert('Erro ao fazer upload da foto. Tente novamente.');
-        }
-    });
-}
-
-if (editToggle) {
-    editToggle.addEventListener('click', () => {
-        const isEditing = !profileForm.classList.contains('active');
-        setViewMode(isEditing);
-    });
-}
-
-if (cancelButton) {
-    cancelButton.addEventListener('click', () => {
-        if (!userData) {
-            return;
-        }
-        nameInput.value = userData.nome || '';
-        cpfInput.value = userData.cpf ? formatCPF(userData.cpf) : '';
-        emailInput.value = userData.email || '';
-
-        const extras = loadExtras(userId);
-        telefoneInput.value = extras.telefone ? formatPhone(extras.telefone) : '';
-        enderecoInput.value = extras.endereco || '';
-        dataNascimentoInput.value = extras.dataNascimento || '';
-
-        setViewMode(false);
-    });
-}
-
-if (profileForm) {
-    profileForm.addEventListener('submit', async (event) => {
-        event.preventDefault();
-
-        if (!validateRequiredFields()) {
-            return;
-        }
-
-        saveButton.disabled = true;
-        saveButton.textContent = 'Salvando...';
-
-        const payload = {
-            nome: nameInput.value.trim(),
-            cpf: cpfInput.value.replace(/\D/g, ''),
-            email: emailInput.value.trim()
-        };
-
-        const extras = {
-            telefone: telefoneInput.value.replace(/\D/g, ''),
-            endereco: enderecoInput.value.trim(),
-            dataNascimento: dataNascimentoInput.value
-        };
-
-        try {
-            const updated = await ProfileService.updateUser(userId, payload);
-            userData = { ...userData, ...updated };
-            saveExtras(userId, extras);
-            updateViewFields(userData, extras);
-            setViewMode(false);
-            alert('Perfil atualizado com sucesso!');
-        } catch (error) {
-            console.error('Erro ao atualizar perfil:', error);
-            alert('Não foi possível atualizar o perfil. Verifique os dados e tente novamente.');
-        } finally {
-            saveButton.disabled = false;
-            saveButton.textContent = 'Salvar alterações';
-        }
-    });
-}
-
-window.toggleProfileEditMode = (shouldEdit = true) => {
-    setViewMode(shouldEdit);
-    if (shouldEdit) {
-        profileForm.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    if (saveButton) {
+      saveButton.disabled = true;
+      saveButton.textContent = 'Salvando...';
     }
-};
 
-function formatCPF(cpf) {
-    if (!cpf) return '';
-    const digits = cpf.replace(/\D/g, '');
-    return digits.replace(/(\d{3})(\d{3})(\d{3})(\d{2})/, '$1.$2.$3-$4');
-}
+    try {
+      const updated = await ProfileService.updateUser(userId, { nome, cpf: cpfRaw, email });
+      userData = { ...userData, ...updated };
 
-function formatPhone(phone) {
-    if (!phone) return '';
-    const digits = phone.replace(/\D/g, '');
-    if (digits.length === 11) {
-        return digits.replace(/(\d{2})(\d{5})(\d{4})/, '($1) $2-$3');
+      saveExtras(userId, extras);
+      updateViewFields(userData, extras);
+      setViewMode(false);
+
+      alert('Perfil atualizado!');
+    } catch (e) {
+      console.error(e);
+      alert(e?.message || 'Erro ao atualizar.');
+    } finally {
+      if (saveButton) {
+        saveButton.disabled = false;
+        saveButton.textContent = 'Salvar alterações';
+      }
     }
-    if (digits.length === 10) {
-        return digits.replace(/(\d{2})(\d{4})(\d{4})/, '($1) $2-$3');
-    }
-    return digits;
-}
+  });
 
-function validarCPF(cpf) {
-    const cleanCpf = cpf.replace(/\D/g, '');
-    if (cleanCpf.length !== 11) return false;
-    if (/^(\d)\1{10}$/.test(cleanCpf)) return false;
-
-    let sum = 0;
-    for (let i = 0; i < 9; i += 1) {
-        sum += parseInt(cleanCpf.charAt(i), 10) * (10 - i);
-    }
-    let rest = (sum * 10) % 11;
-    if (rest === 10) rest = 0;
-    if (rest !== parseInt(cleanCpf.charAt(9), 10)) return false;
-
-    sum = 0;
-    for (let i = 0; i < 10; i += 1) {
-        sum += parseInt(cleanCpf.charAt(i), 10) * (11 - i);
-    }
-    rest = (sum * 10) % 11;
-    if (rest === 10) rest = 0;
-    return rest === parseInt(cleanCpf.charAt(10), 10);
-}
-
-function validarEmail(email) {
-    const regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    return regex.test(email);
-}
-
-bindMasks();
-initProfile();
-setViewMode(false);
-
-if (window.location.hash === '#editar') {
-    window.toggleProfileEditMode(true);
-}
+  init().catch((e) => {
+    console.error(e);
+    alert('Não foi possível carregar seu perfil.');
+  });
+});

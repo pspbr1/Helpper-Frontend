@@ -7,10 +7,35 @@
     box-sizing: border-box;
 }
 
+html, body {
+    height: 100%;
+}
+
 body {
     background-color: #fff;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+main, #content {
+    flex: 1 0 auto;
 }
 
 section{
     padding: 0;
+}
+
+footer{
+    text-align: center;
+    font-style: italic;
+    flex-shrink: 0;
+    padding: 18px 10px;
+    background: transparent;
+}
+
+/* Global small-screen adjustments */
+@media (max-width: 480px) {
+    :root { font-size: 14px; }
+    header nav#navbar { padding: 10px 12px; }
 }

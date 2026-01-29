@@ -1,121 +1,67 @@
-// Login Integrado com Backend
-document.addEventListener('DOMContentLoaded', function() {
-    console.log('Página de login carregada');
-    
-    // Password Toggle Functionality
-    const toggleButtons = document.querySelectorAll('.toggle-password');
-    
-    toggleButtons.forEach(button => {
-        button.addEventListener('click', function() {
-            const targetId = this.getAttribute('data-target');
-            const passwordInput = document.getElementById(targetId);
-            
-            if (passwordInput.type === 'password') {
-                passwordInput.type = 'text';
-                this.classList.remove('fa-eye');
-                this.classList.add('fa-eye-slash');
-            } else {
-                passwordInput.type = 'password';
-                this.classList.remove('fa-eye-slash');
-                this.classList.add('fa-eye');
-            }
-        });
-    });
-    
-    // Form Validation and Login
-    const loginForm = document.getElementById('loginForm');
-    
-    if (loginForm) {
-        loginForm.addEventListener('submit', async function(e) {
-            e.preventDefault();
-            
-            const email = document.getElementById('email').value.trim();
-            const senha = document.getElementById('senha').value;
-            const submitButton = loginForm.querySelector('.btn-entrar');
-            
-            // Validate email
-            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-            if (!emailRegex.test(email)) {
-                alert('Por favor, digite um email válido.');
-                return;
-            }
-            
-            // Validate password
-            if (senha === '') {
-                alert('Por favor, digite sua senha.');
-                return;
-            }
-            
-            // Desabilitar botão durante o processamento
-            submitButton.disabled = true;
-            submitButton.textContent = 'Entrando...';
-            
-            try {
-                // Fazer login usando o AuthService
-                const response = await AuthService.login(email, senha);
-                
-                console.log('Login bem-sucedido:', response);
-                
-                // Mostrar mensagem de sucesso
-                alert('Login realizado com sucesso!');
-                
-                const userInfo = response.usuario || AuthService.getUserData() || {};
-                const tipoUsuario = userInfo.tipoUsuario || userInfo.tipo || userInfo.role;
+document.addEventListener('DOMContentLoaded', () => {
+  const loginForm = document.getElementById('loginForm');
+  if (!loginForm) return;
 
-                // Redirecionar para o lobby logado
-                AuthService.redirectAfterAuth(tipoUsuario, false);
-                
-            } catch (error) {
-                console.error('Erro no login:', error);
-                
-                // Mostrar mensagem de erro apropriada
-                let errorMessage = 'Erro ao fazer login. Verifique suas credenciais.';
-                
-                if (error.message) {
-                    if (error.message.toLowerCase().includes('credenciais') || 
-                        error.message.toLowerCase().includes('inválid') ||
-                        error.message.toLowerCase().includes('senha')) {
-                        errorMessage = 'Email ou senha incorretos.';
-                    } else if (error.message.toLowerCase().includes('não encontrado')) {
-                        errorMessage = 'Usuário não encontrado.';
-                    } else {
-                        errorMessage = error.message;
-                    }
-                }
-                
-                alert(errorMessage);
-                
-                // Reabilitar botão
-                submitButton.disabled = false;
-                submitButton.textContent = 'Entrar';
-            }
-        });
+  if (window.AuthService?.isAuthenticated?.()) {
+    window.location.href = 'lobby.html';
+    return;
+  }
+
+  // Toggle senha
+  document.querySelectorAll('.toggle-password').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const targetId = btn.getAttribute('data-target');
+      const input = document.getElementById(targetId);
+      if (!input) return;
+
+      const isPassword = input.type === 'password';
+      input.type = isPassword ? 'text' : 'password';
+
+      btn.classList.toggle('fa-eye', !isPassword);
+      btn.classList.toggle('fa-eye-slash', isPassword);
+    });
+  });
+
+  loginForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+
+    const email = (document.getElementById('email')?.value || '').trim();
+    const senha = document.getElementById('senha')?.value || '';
+    const submitButton = loginForm.querySelector('.btn-entrar');
+
+    if (!window.HelpperUtils?.validarEmail?.(email)) return alert('Por favor, digite um email válido.');
+    if (!senha) return alert('Por favor, digite sua senha.');
+
+    if (submitButton) {
+      submitButton.disabled = true;
+      submitButton.textContent = 'Entrando...';
     }
-    
-    // Social Login Buttons (ainda não implementado no backend)
-    const btnGoogle = document.querySelector('.btn-google');
-    const btnFacebook = document.querySelector('.btn-facebook');
-    
-    if (btnGoogle) {
-        btnGoogle.addEventListener('click', function(e) {
-            e.preventDefault();
-            alert('Login com Google será implementado em breve!');
-        });
+
+    try {
+      const response = await AuthService.login(email, senha);
+      const userInfo = response?.usuario || AuthService.getUserData() || {};
+      const tipoUsuario = userInfo.tipoUsuario || userInfo.tipo || userInfo.role;
+
+      AuthService.redirectAfterAuth(tipoUsuario, false);
+    } catch (error) {
+      console.error(error);
+      alert(error?.message || 'Erro ao fazer login. Verifique suas credenciais.');
+    } finally {
+      if (submitButton) {
+        submitButton.disabled = false;
+        submitButton.textContent = 'Entrar';
+      }
     }
-    
-    if (btnFacebook) {
-        btnFacebook.addEventListener('click', function(e) {
-            e.preventDefault();
-            alert('Login com Facebook será implementado em breve!');
-        });
-    }
-    
-    // Verificar se já está logado ao carregar a página
-    if (AuthService.isAuthenticated()) {
-        console.log('Usuário já está autenticado');
-        const userData = AuthService.getUserData();
-        if (userData) {
-            console.log('Dados do usuário:', userData);
-        }
-    }
+  });
+
+  // Social placeholders
+  document.querySelector('.btn-google')?.addEventListener('click', (e) => {
+    e.preventDefault();
+    alert('Login com Google será implementado em breve!');
+  });
+
+  document.querySelector('.btn-facebook')?.addEventListener('click', (e) => {
+    e.preventDefault();
+    alert('Login com Facebook será implementado em breve!');
+  });
 });
